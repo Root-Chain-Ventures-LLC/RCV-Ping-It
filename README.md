@@ -160,6 +160,10 @@ standalone stack and keep your data, users and enrolled agents:
 2. Install this bundle on its own host or directory, but **before starting it**, copy the old
    `PINGIT_SECRETS_ENCRYPTION_KEY`, `PINGIT_AGENT_SIGNING_PRIVKEY_PEM` and
    `PINGIT_AGENT_SIGNING_PUBKEY_B64` values into the new `.env`, then restore the database dump.
+   (A Portal-deployed container stores the PEM as a multi-line value and sets no public key: fold the PEM
+   to one line with literal `\n` and derive the public key from it. On the **same host** you can skip the
+   dump and reuse the old Docker volumes with a `docker-compose.override.yml` instead; the NOC Portal
+   migration guide has the exact override.)
 3. In **Settings -> SSO**, point PingIt at your Portal as an OIDC provider and set **Legacy Portal
    issuer** to the same URL so existing users keep their accounts, or create a local admin with
    `pingit admin reset`.
